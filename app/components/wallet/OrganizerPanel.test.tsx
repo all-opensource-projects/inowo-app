@@ -78,6 +78,44 @@ describe("OrganizerPanel", () => {
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
+  it.each(["End event", "Cancel event"])(
+    "moves focus into the %s confirmation and traps Tab within it",
+    (trigger) => {
+      renderPanel();
+      fireEvent.click(screen.getByRole("button", { name: trigger }));
+      const dialog = screen.getByRole("alertdialog");
+      const back = screen.getByRole("button", { name: "Back" });
+      const action = screen.getByRole("button", { name: trigger });
+
+      expect(document.activeElement).toBe(back);
+      expect(dialog.contains(document.activeElement)).toBe(true);
+
+      // Tab off the last button wraps to the first.
+      action.focus();
+      fireEvent.keyDown(action, { key: "Tab" });
+      expect(document.activeElement).toBe(back);
+
+      // Shift+Tab off the first button wraps to the last.
+      fireEvent.keyDown(back, { key: "Tab", shiftKey: true });
+      expect(document.activeElement).toBe(action);
+    }
+  );
+
+  it.each(["End event", "Cancel event"])(
+    "returns focus to the %s button when the confirmation is dismissed",
+    (trigger) => {
+      renderPanel();
+      fireEvent.click(screen.getByRole("button", { name: trigger }));
+      fireEvent.click(screen.getByRole("button", { name: "Back" }));
+      expect(screen.queryByRole("alertdialog")).toBeNull();
+      expect(document.activeElement).toBe(screen.getByRole("button", { name: trigger }));
+
+      fireEvent.click(screen.getByRole("button", { name: trigger }));
+      fireEvent.keyDown(document, { key: "Escape" });
+      expect(document.activeElement).toBe(screen.getByRole("button", { name: trigger }));
+    }
+  );
+
   it("warns when a budget line uses all remaining headroom without blocking submission", () => {
     renderPanel([
       { id: 1, recipient: ORGANIZER, amount: "10000000", purpose: "Venue", released: "0" },
