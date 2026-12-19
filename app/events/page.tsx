@@ -22,7 +22,7 @@ export default async function EventsPage() {
   const events = (await api.events()).sort(byRelevance);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <main id="main-content" className="min-h-screen bg-slate-950 text-white">
       <Nav />
 
       <div className="max-w-6xl mx-auto px-6 py-16">
@@ -53,6 +53,6 @@ export default async function EventsPage() {
           <EventsGrid events={events} />
         )}
       </div>
-    </div>
+    </main>
   );
 }
