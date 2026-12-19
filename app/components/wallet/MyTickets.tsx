@@ -281,6 +281,7 @@ export function TransferForm({
       className="mt-4 space-y-2"
     >
       <input
+        aria-label="Recipient address"
         placeholder="Recipient address (G…)"
         value={to}
         onChange={(e) => setTo(e.target.value)}

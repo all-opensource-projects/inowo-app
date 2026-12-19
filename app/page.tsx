@@ -11,7 +11,7 @@ export default async function Home() {
   const stats = await api.stats().catch(() => null);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <main id="main-content" className="min-h-screen bg-slate-950 text-white">
       <Nav />
 
       {/* Hero */}
@@ -160,7 +160,7 @@ export default async function Home() {
           </div>
         </div>
       </footer>
-    </div>
+    </main>
   );
 }
 
