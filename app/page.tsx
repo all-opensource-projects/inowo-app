@@ -62,7 +62,9 @@ export default async function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {features.map((f) => (
               <div key={f.title} className="bg-slate-900 border border-white/10 rounded-xl p-6">
-                <div className="text-3xl mb-4">{f.icon}</div>
+                <div className="text-3xl mb-4" aria-hidden="true">
+                  {f.icon}
+                </div>
                 <h3 className="font-semibold text-lg mb-2">{f.title}</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">{f.body}</p>
               </div>

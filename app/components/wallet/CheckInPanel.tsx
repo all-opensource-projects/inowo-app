@@ -121,7 +121,7 @@ export default function CheckInPanel({ eventId, organizer, status, tierNames }: 
               setLookup({ status: "idle" });
               setResult(null);
             }}
-            className="w-full sm:flex-1 bg-slate-950 border border-white/10 rounded-lg px-4 py-4 text-2xl text-center text-white focus:outline-none focus:border-violet-500"
+            className="w-full sm:flex-1 bg-slate-950 border border-white/10 rounded-lg px-4 py-4 text-2xl text-center text-white focus:outline-none focus:border-violet-500 focus-visible:ring-2 focus-visible:ring-violet-500/40"
           />
           <button
             type="submit"

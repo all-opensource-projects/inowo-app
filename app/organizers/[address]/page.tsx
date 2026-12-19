@@ -26,7 +26,7 @@ function byRelevance(a: InowoEvent, b: InowoEvent) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const address = (await params).address;
-  return { title: `${shortAddress(address)} | Inowo` };
+  return { title: `Organizer ${shortAddress(address)} | Inowo` };
 }
 
 export default async function OrganizerPage({ params, searchParams }: Props) {

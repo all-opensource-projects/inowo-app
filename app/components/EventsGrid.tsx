@@ -18,7 +18,7 @@ export default function EventsGrid({ events }: { events: InowoEvent[] }) {
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search events by name…"
         aria-label="Search events by name"
-        className="w-full mb-6 bg-slate-900 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-violet-500/50"
+        className="w-full mb-6 bg-slate-900 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-violet-500/50 focus-visible:ring-2 focus-visible:ring-violet-500/40"
       />
 
       {filtered.length === 0 ? (

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import OrganizerPage from "./page";
+import OrganizerPage, { generateMetadata } from "./page";
 
 const apiMocks = vi.hoisted(() => ({
   organizerStats: vi.fn(),
@@ -179,5 +179,15 @@ describe("OrganizerPage stat grid at narrow widths", () => {
     expect(card.className).toContain("sm:block");
     const value = screen.getByText("123,456,789 USDC");
     expect(value.className).toContain("wrap-anywhere");
+  });
+});
+
+describe("OrganizerPage metadata", () => {
+  it("titles the page as an organizer profile, not just a bare address", async () => {
+    const meta = await generateMetadata({
+      params: Promise.resolve({ address: OWNER }),
+      searchParams: Promise.resolve({}),
+    });
+    expect(meta.title).toBe("Organizer GC7U…QDWE | Inowo");
   });
 });

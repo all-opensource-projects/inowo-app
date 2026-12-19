@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   MAX_MEMO_BYTES,
   MAX_RECEIPT_URI_BYTES,
@@ -69,6 +69,39 @@ export default function OrganizerPanel({
   const [pending, setPending] = useState<Pending>(null);
   const [editingDetails, setEditingDetails] = useState(false);
   const [editingTier, setEditingTier] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const endButtonRef = useRef<HTMLButtonElement>(null);
+  const cancelButtonRef = useRef<HTMLButtonElement>(null);
+  // Which trigger opened the confirmation, so focus can go back to it on close.
+  const lastPending = useRef<Pending>(null);
+
+  useEffect(() => {
+    if (pending) {
+      lastPending.current = pending;
+      dialogRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+      return;
+    }
+    const opener = lastPending.current;
+    lastPending.current = null;
+    if (opener === "end") endButtonRef.current?.focus();
+    else if (opener === "cancel") cancelButtonRef.current?.focus();
+  }, [pending]);
+
+  // Keep Tab / Shift+Tab cycling between the confirmation's buttons while it's open.
+  function trapFocus(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "Tab") return;
+    const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("button"));
+    if (buttons.length === 0) return;
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 
   useEffect(() => {
     if (!pending || busy) return;
@@ -206,7 +239,14 @@ export default function OrganizerPanel({
 
       {status === "Active" &&
         (pending ? (
-          <div className="space-y-3" role="alertdialog" aria-labelledby="organizer-confirm-title">
+          <div
+            ref={dialogRef}
+            className="space-y-3"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="organizer-confirm-title"
+            onKeyDown={trapFocus}
+          >
             <p id="organizer-confirm-title" className="font-medium">
               {CONFIRMATIONS[pending].title}
             </p>
@@ -234,10 +274,11 @@ export default function OrganizerPanel({
           </div>
         ) : (
           <div className="space-y-3">
-            <button onClick={() => setPending("end")} className={buttonClass}>
+            <button ref={endButtonRef} onClick={() => setPending("end")} className={buttonClass}>
               End event
             </button>
             <button
+              ref={cancelButtonRef}
               onClick={() => setPending("cancel")}
               className="w-full border border-red-500/40 hover:border-red-500/70 text-red-300 text-sm font-medium px-4 py-2.5 rounded-lg transition-colors"
             >
