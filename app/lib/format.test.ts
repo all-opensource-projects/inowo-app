@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatDateTimeFromUnix, formatRelativeTime } from "./format";
+import {
+  formatDate,
+  formatDateTimeFromUnix,
+  formatRelativeTime,
+  shortAddress,
+  shortHash,
+} from "./format";
 describe("date formatters", () => {
   it("preserves date-only formatting", () => expect(formatDate(0)).toBe("Jan 1, 1970"));
   it("includes date and time for Unix seconds", () => {
@@ -18,5 +24,19 @@ describe("date formatters", () => {
       formatRelativeTime("2024-01-01T12:01:00.000Z", Date.parse("2024-01-01T12:00:00.000Z"))
     ).toBe("in 1 minute");
     expect(formatRelativeTime("invalid")).toBe("Unknown time");
+  });
+});
+
+describe("shortAddress", () => {
+  it("produces the expected truncated format", () => {
+    expect(shortAddress("GABCDEFGHIJKLMNOPQRSTUVWXYZ234567ABCDEFGHIJKLMNOPQRSTUV")).toBe(
+      "GABC…STUV"
+    );
+  });
+});
+
+describe("shortHash", () => {
+  it("produces the expected truncated format", () => {
+    expect(shortHash("0123456789abcdef0123456789abcdef")).toBe("01234567…89abcdef");
   });
 });
