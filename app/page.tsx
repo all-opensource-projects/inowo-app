@@ -113,9 +113,7 @@ export default async function Home() {
       {/* Powered by */}
       <section className="border-t border-white/10 px-6 py-10">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-xs uppercase tracking-widest text-slate-500 mb-5">
-            Powered by
-          </p>
+          <p className="text-xs uppercase tracking-widest text-slate-500 mb-5">Powered by</p>
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-medium text-slate-300">
             <a
               href="https://stellar.org"
