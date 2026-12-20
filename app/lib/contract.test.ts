@@ -1,6 +1,13 @@
 import { Networks } from "@stellar/stellar-sdk";
 import { describe, expect, it } from "vitest";
-import { distinctSponsors, isMainnet, networkLabel } from "./contract";
+import {
+  CONTRACT_ERRORS,
+  distinctSponsors,
+  friendlyError,
+  isMainnet,
+  memoBytes,
+  networkLabel,
+} from "./contract";
 
 describe("networkLabel / isMainnet", () => {
   it.each([
@@ -27,5 +34,28 @@ describe("distinctSponsors", () => {
 
   it("returns an empty list when there are no sponsorships", () => {
     expect(distinctSponsors([])).toEqual([]);
+  });
+});
+
+describe("memoBytes", () => {
+  it("counts multi-byte UTF-8 characters by byte length, not JS string length", () => {
+    const memo = "héllo 🌍";
+    expect(memo.length).toBe(8);
+    expect(memoBytes(memo)).toBe(new TextEncoder().encode(memo).length);
+    expect(memoBytes(memo)).toBe(11);
+  });
+});
+
+describe("friendlyError", () => {
+  it("maps every known contract error code to its CONTRACT_ERRORS message", () => {
+    for (const [code, message] of Object.entries(CONTRACT_ERRORS)) {
+      expect(friendlyError(new Error(`Error(Contract, #${code})`))).toBe(message);
+    }
+  });
+
+  it("falls back to a generic message for an unrecognised error code", () => {
+    const message = friendlyError(new Error("Error(Contract, #999)"));
+    expect(message).toBe("The contract rejected this (error 999).");
+    expect(message).not.toContain("undefined");
   });
 });
