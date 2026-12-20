@@ -650,7 +650,12 @@ function EditTierForm({
       className="space-y-2 bg-slate-950 border border-white/10 rounded-lg p-3"
     >
       <Field id="tier-name" label="Tier name" error={null}>
-        <input id="tier-name" value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
+        <input
+          id="tier-name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className={inputClass}
+        />
       </Field>
       <Field id="tier-price" label="Price (USDC)" error={null}>
         <input
