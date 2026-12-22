@@ -34,3 +34,12 @@ describe("EventCard with very long values", () => {
     expect(screen.getByText(`${LONG} hall`).className).toContain("wrap-anywhere");
   });
 });
+
+describe("EventCard progress bar", () => {
+  it("shows 100% progress correctly when balance equals funding_goal", () => {
+    const fullyFunded = { ...event, balance: "10000000" };
+    render(<EventCard event={fullyFunded} />);
+    const progressText = screen.getByText(/100%/);
+    expect(progressText).toBeInTheDocument();
+  });
+});
